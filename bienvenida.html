@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Bienvenida</title>
+</head>
+<body>
+  <h1 id="saludo">¡Bienvenido!</h1>
+  <p>Has ingresado correctamente al sistema.</p>
+  <a href="./login.html">Cerrar sesión</a>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const usuario = params.get("usuario");
+
+    if (usuario) {
+      document.getElementById("saludo").textContent = `¡Bienvenido, ${usuario}!`;
+    }
+  </script>
+</body>
+</html>

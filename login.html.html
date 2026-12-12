@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Iniciar Sesión</title>
+</head>
+<body>
+  <h1>Acceso al Sistema</h1>
+
+  <form id="form-login">
+    <div>
+      <label for="usuario">usuario:</label>
+      <input type="text" id="usuario" name="usuario" required>
+    </div>
+    <br>
+    <div>
+      <label for="contrasena">contraseña:</label>
+      <input type="password" id="contrasena" name="contrasena" required>
+    </div>
+    <br>
+    <button type="submit">Entrar</button>
+  </form>
+
+  <p id="mensaje-error" style="color: red; font-weight: bold;"></p>
+
+  <script>
+    const API_URL = "http://localhost:3000";
+    const form = document.getElementById("form-login");
+    const mensajeError = document.getElementById("mensaje-error");
+
+    form.addEventListener("submit", async function (evento) {
+      evento.preventDefault();
+      mensajeError.textContent = "";
+
+      const usuario = document.getElementById("usuario").value.trim();
+      const contrasena = document.getElementById("contrasena").value;
+
+      try {
+        const respuesta = await fetch(`${API_URL}/api/validar-usuario`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ usuario, contrasena })
+        });
+
+        const datos = await respuesta.json();
+
+        if (respuesta.ok && datos.valido) {
+          const destino = `./bienvenida.html?usuario=${encodeURIComponent(usuario)}`;
+          window.location.assign(destino);
+        } else {
+          mensajeError.textContent = "Usuario o contraseña inválidos.";
+        }
+      } catch (error) {
+        console.error("Error de conexión:", error);
+        mensajeError.textContent = "No se pudo conectar con el servidor en http://localhost:3000.";
+      }
+    });
+  </script>
+</body>
+</html>
